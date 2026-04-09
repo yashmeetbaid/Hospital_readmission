@@ -1,0 +1,41 @@
+# ── Core ──────────────────────────────────────
+pandas>=2.0.0
+numpy>=1.24.0
+requests>=2.31.0
+python-dotenv>=1.0.0
+pyyaml>=6.0
+tqdm>=4.65.0
+loguru>=0.7.0
+
+# ── Data Ingestion ────────────────────────────
+ucimlrepo>=0.0.3
+
+# ── Machine Learning ──────────────────────────
+scikit-learn>=1.3.0
+xgboost>=2.0.0
+
+# ── Explainable AI ────────────────────────────
+shap>=0.44.0
+
+# ── LLM & GenAI ───────────────────────────────
+openai>=1.30.0
+langchain>=0.2.0
+langchain-openai>=0.1.0
+langchain-community>=0.2.0
+transformers>=4.40.0
+
+# ── RAG / Vector Store ────────────────────────
+faiss-cpu>=1.7.4
+sentence-transformers>=2.7.0
+
+# ── Visualization ─────────────────────────────
+matplotlib>=3.7.0
+seaborn>=0.12.0
+plotly>=5.18.0
+
+# ── Dashboard ─────────────────────────────────
+streamlit>=1.35.0
+
+# ── Utilities ─────────────────────────────────
+scipy>=1.11.0
+joblib>=1.3.0

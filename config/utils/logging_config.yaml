@@ -1,0 +1,26 @@
+logging:
+  handlers:
+    console:
+      enabled: true
+      level: "INFO"
+      format: "<green>{time:YYYY-MM-DD HH:mm:ss}</green> | <level>{level: <8}</level> | <cyan>{name}</cyan>:<cyan>{function}</cyan>:<cyan>{line}</cyan> - <level>{message}</level>"
+      colorize: true
+
+    file:
+      enabled: true
+      level: "DEBUG"
+      format: "{time:YYYY-MM-DD HH:mm:ss} | {level: <8} | {name}:{function}:{line} - {message}"
+      path: "logs/app.log"
+      rotation: "10 MB"
+      retention: "30 days"
+      compression: "zip"
+      enqueue: true                        # Async-safe logging
+
+    error_file:
+      enabled: true
+      level: "ERROR"
+      format: "{time:YYYY-MM-DD HH:mm:ss} | {level: <8} | {name}:{function}:{line} - {message}"
+      path: "logs/error.log"
+      rotation: "5 MB"
+      retention: "60 days"
+      compression: "zip"

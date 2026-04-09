@@ -1,0 +1,135 @@
+project:
+  name: "Hospital Readmission Risk Intelligence System"
+  version: "1.0.0"
+  description: "LLM-Augmented Explainable Hospital Readmission Risk Prediction"
+  random_seed: 42
+
+data:
+  dataset_id: 296                          # UCI ML Repo ID for Diabetes 130-US Hospitals
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  embeddings_dir: "data/embeddings"
+  models_dir: "data/models"
+  raw_filename: "diabetic_data.csv"
+  mapping_filename: "IDs_mapping.csv"
+  processed_filename: "features_engineered.csv"
+  test_size: 0.2
+  val_size: 0.1
+  target_column: "readmitted"
+  positive_label: 1                        # 1 = readmitted within 30 days
+  drop_columns:
+    - "encounter_id"
+    - "patient_nbr"
+  missing_value_placeholder: "?"
+
+features:
+  categorical:
+    - "race"
+    - "gender"
+    - "age"
+    - "admission_type_id"
+    - "discharge_disposition_id"
+    - "admission_source_id"
+    - "medical_specialty"
+    - "diag_1"
+    - "diag_2"
+    - "diag_3"
+    - "max_glu_serum"
+    - "A1Cresult"
+    - "metformin"
+    - "repaglinide"
+    - "nateglinide"
+    - "chlorpropamide"
+    - "glimepiride"
+    - "acetohexamide"
+    - "glipizide"
+    - "glyburide"
+    - "tolbutamide"
+    - "pioglitazone"
+    - "rosiglitazone"
+    - "acarbose"
+    - "miglitol"
+    - "troglitazone"
+    - "tolazamide"
+    - "examide"
+    - "citoglipton"
+    - "insulin"
+    - "glyburide-metformin"
+    - "glipizide-metformin"
+    - "glimepiride-pioglitazone"
+    - "metformin-rosiglitazone"
+    - "metformin-pioglitazone"
+    - "change"
+    - "diabetesMed"
+  numerical:
+    - "time_in_hospital"
+    - "num_lab_procedures"
+    - "num_procedures"
+    - "num_medications"
+    - "number_outpatient"
+    - "number_emergency"
+    - "number_inpatient"
+    - "number_diagnoses"
+
+models:
+  baseline:
+    name: "LogisticRegression"
+    params:
+      max_iter: 1000
+      C: 1.0
+      solver: "lbfgs"
+      class_weight: "balanced"
+  advanced:
+    name: "XGBoost"
+    params:
+      n_estimators: 300
+      max_depth: 6
+      learning_rate: 0.05
+      subsample: 0.8
+      colsample_bytree: 0.8
+      use_label_encoder: false
+      eval_metric: "logloss"
+      scale_pos_weight: 3
+      random_state: 42
+  cross_validation:
+    folds: 5
+    scoring: "roc_auc"
+  threshold: 0.5
+
+explainability:
+  shap_sample_size: 500                    # Number of samples for SHAP computation
+  top_n_features: 15                       # Top features to display
+  plot_type: "bar"                         # bar | beeswarm | waterfall
+
+rag:
+  embedding_model: "sentence-transformers/all-MiniLM-L6-v2"
+  faiss_index_path: "data/embeddings/faiss_index"
+  top_k_similar: 5                         # Number of similar patients to retrieve
+  index_sample_size: 5000                  # Patients indexed in FAISS
+
+llm:
+  provider: "openai"                       # openai | huggingface
+  model: "gpt-4o-mini"
+  temperature: 0.3
+  max_tokens: 1000
+  fallback_model: "gpt-3.5-turbo"
+
+agents:
+  orchestrator_max_retries: 3
+  agent_timeout_seconds: 30
+  enable_bias_agent: true
+  enable_rag_agent: true
+
+streamlit:
+  page_title: "Hospital Readmission Risk System"
+  page_icon: "🏥"
+  layout: "wide"
+  sidebar_state: "expanded"
+  theme: "light"
+
+logging:
+  level: "INFO"
+  log_dir: "logs"
+  log_file: "app.log"
+  rotation: "10 MB"
+  retention: "30 days"
